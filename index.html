@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pomodoro Web App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="window">
+    <div class="window-bar">
+      <div class="dots">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+      </div>
+      <div class="address">https://127.0.0.1:5000</div>
+      <div class="actions"></div>
+    </div>
+
+    <div class="app-layout">
+      <!-- LEFT: TASKS LIST -->
+      <section class="card tasks-card">
+        <header class="card-header">
+          <div class="left-title">
+            <h2>Tasks List</h2>
+            <p id="tasksCount">(0 Tasks)</p>
+          </div>
+          <div class="right-icons">
+            <button class="icon-btn">🔍</button>
+            <button class="icon-btn">⋮</button>
+          </div>
+        </header>
+
+        <ul id="taskList" class="task-list">
+          <!-- tasks from JS -->
+        </ul>
+        <div id="addc">
+        <button id="addTaskBtn" class="add-task-main">
+          <span>＋</span> Add Task
+        </button>
+        <button id="clearAllBtn" class="clear-task-main">
+            🗑 Clear All
+        </button>
+        </div>
+      </section>
+
+      <!-- RIGHT SIDE (TOP: PROGRESS, BOTTOM: TIMER) -->
+      <div class="right-column">
+        <!-- PROGRESS CARD -->
+      <section class="card music-card">
+      <div class="music-header">
+        <h3>Focus Music</h3>
+        <span class="music-subtitle">Spotify playlist</span>
+      </div>
+
+      <div class="music-player">
+        <iframe src="https://open.spotify.com/embed/playlist/37i9dQZF1DX4sWSpwq3LiO?utm_source=generator"
+          width="100%"
+          height="80"
+          frameborder="0"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy"></iframe>
+      </div>
+</section>
+
+
+        <!-- TIMER CARD -->
+        <section class="card timer-card">
+          <header class="timer-header">
+            <div class="mode-switch">
+                <button class="mode-btn active" data-mode="work">
+                    <span class="mode-icon">⏱</span> Ongoing
+                </button>
+                <button class="mode-btn" data-mode="break">
+                    <span class="mode-icon">☕</span> Break
+                </button>
+            </div>
+
+          </header>
+
+          <div class="timer-display">
+            <span id="minutes">25</span><span>:</span><span id="seconds">00</span>
+          </div>
+
+          <div class="current-task-box">
+            <span class="task-icon">📁</span>
+            <div class="task-info">
+              <span class="task-index" id="taskIndexLabel">#0</span>
+              <span class="task-name" id="currentTaskName">No task selected</span>
+            </div>
+          </div>
+
+          <div class="timeline">
+            <div id="timelineFill" class="timeline-fill"></div>
+          </div>
+
+          <div class="timer-controls">
+            <button id="resetBtn" class="round-btn">⟲</button>
+            <button id="startPauseBtn" class="start-btn">Start</button>
+            <button id="nextBtn" class="round-btn">⏭</button>
+          </div>
+
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ADD TASK -->
+  <div id="taskModal" class="modal hidden">
+    <div class="modal-inner">
+      <h3>Add Task</h3>
+
+      <label class="field-label">Task title</label>
+      <input
+        type="text"
+        id="taskTitleInput"
+        placeholder="Designing UI for Dashboard App"
+      />
+
+      <label class="field-label">Category</label>
+      <div class="category-row">
+        <button class="cat-btn active" data-cat="Work">💼 Work</button>
+        <button class="cat-btn" data-cat="Play">🎮 Play</button>
+        <button class="cat-btn" data-cat="Food">🍔 Food</button>
+        <button class="cat-btn" data-cat="Learn">📚 Learn</button>
+        <button class="cat-btn" data-cat="Sport">🏃‍♂️ Sport</button>
+        <button class="cat-btn" data-cat="Others">📁 Others</button>
+      </div>
+
+      <label class="field-label">Total Sessions</label>
+      <div class="session-row">
+        <button id="minusSession" class="round-small">−</button>
+        <span id="sessionCount">1</span>
+        <button id="plusSession" class="round-small">＋</button>
+      </div>
+
+      <label class="field-label">Description</label>
+      <textarea
+        id="taskDescInput"
+        rows="3"
+        placeholder="Describe your task..."
+      ></textarea>
+
+      <div class="modal-actions">
+        <button id="cancelTaskBtn" class="ghost-btn">Cancel</button>
+        <button id="saveTaskBtn" class="primary-btn">Add Task</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
